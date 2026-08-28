@@ -1,29 +1,37 @@
-.wrap {
+.ticker {
   overflow: hidden;
+  background: var(--bg2);
+  padding: 20px 0;
   border-top: 1px solid var(--border);
   border-bottom: 1px solid var(--border);
-  background: var(--bg2);
-  padding: 14px 0;
 }
 
-.track {
+.rail {
   display: flex;
+  gap: 0;
+  animation: marquee 35s linear infinite;
   width: max-content;
-  animation: ticker 30s linear infinite;
 }
 
 .item {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 18px;
+  color: rgba(245,240,232,0.5);
   white-space: nowrap;
-  padding: 0 40px;
-  font-size: 11px;
-  letter-spacing: 3px;
-  text-transform: uppercase;
-  color: var(--muted);
+  padding: 0 32px;
+  display: flex;
+  align-items: center;
+  gap: 32px;
 }
 
-.item b { color: var(--accent); font-weight: 700; }
+.dot {
+  color: var(--accent);
+  font-style: normal;
+  font-size: 12px;
+}
 
-@keyframes ticker {
+@keyframes marquee {
   from { transform: translateX(0); }
   to   { transform: translateX(-50%); }
 }

@@ -1,24 +1,114 @@
-.section { padding: 120px 48px; background: var(--bg2); }
+.section {
+  background: var(--bg2);
+  padding: 120px 48px;
+}
 
-.header { text-align: center; margin-bottom: 72px; }
+.inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: start;
+}
 
-.label { font-size: 11px; letter-spacing: 4px; color: var(--accent); text-transform: uppercase; margin-bottom: 20px; }
-.title { font-size: clamp(28px, 4vw, 48px); font-weight: 800; line-height: 1.05; letter-spacing: -1.5px; margin-bottom: 16px; }
+.leftPanel {
+  position: sticky;
+  top: 96px;
+}
+
+.label {
+  font-size: 11px;
+  letter-spacing: 4px;
+  color: var(--accent);
+  text-transform: uppercase;
+  margin-bottom: 20px;
+  font-family: 'DM Sans', sans-serif;
+}
+
+.title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(24px, 3vw, 42px);
+  font-weight: 700;
+  letter-spacing: -1px;
+  line-height: 1.1;
+}
 .title span { color: var(--accent); }
-.sub { max-width: 600px; margin: 0 auto; font-size: 15px; color: var(--muted); line-height: 1.7; }
 
-.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2px; }
+.bigNumberWrap {
+  margin-top: 40px;
+  height: 180px;
+  display: flex;
+  align-items: center;
+}
+
+.bigNumber {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 180px;
+  font-weight: 700;
+  color: rgba(212,255,0,0.1);
+  line-height: 1;
+  display: block;
+  will-change: filter;
+}
+
+.progressBar {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 32px;
+}
+
+.tick {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: var(--border);
+  transition: width 0.3s, background 0.3s, height 0.3s;
+}
+
+.tickActive {
+  width: 40px;
+  height: 3px;
+  background: var(--accent);
+}
+
+.rightScroll {
+  display: flex;
+  flex-direction: column;
+}
 
 .card {
-  background: var(--card); padding: 36px 32px;
-  border: 1px solid var(--border);
-  display: flex; gap: 20px; align-items: flex-start;
-  transition: border-color 0.3s;
+  padding: 48px 0;
+  border-bottom: 1px solid var(--border);
 }
-.card:hover { border-color: rgba(200,255,0,0.2); }
+.card:first-child { padding-top: 0; }
 
-.num { font-size: 11px; font-weight: 700; color: var(--accent); letter-spacing: 2px; padding-top: 2px; min-width: 24px; }
-.cardTitle { font-size: 15px; font-weight: 700; margin-bottom: 8px; }
-.cardDesc { font-size: 13px; color: var(--muted); line-height: 1.7; }
+.itemNum {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 13px;
+  color: var(--accent);
+  display: block;
+  margin-bottom: 12px;
+}
 
-@media (max-width: 768px) { .section { padding: 80px 24px; } }
+.itemTitle {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--text);
+  margin-bottom: 10px;
+}
+
+.itemDesc {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.7;
+  font-weight: 300;
+}
+
+@media (max-width: 900px) {
+  .inner { grid-template-columns: 1fr; }
+  .leftPanel { position: relative; top: auto; margin-bottom: 48px; }
+  .bigNumberWrap { display: none; }
+  .section { padding: 80px 24px; }
+}

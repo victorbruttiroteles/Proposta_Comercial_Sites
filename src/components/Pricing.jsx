@@ -6,7 +6,7 @@ const items = [
   'Design 100% personalizado e exclusivo',
   'Criação de experiência de compra única',
   'Menu burger e navegação completa',
-  'SEO',
+  'SEO técnico e on-page',
   'Responsividade total (mobile + desktop)',
   'Suporte e treinamento inclusos',
 ]
@@ -20,19 +20,16 @@ export default function Pricing() {
       </div>
 
       <Reveal delay={0.2} className={styles.cardWrap}>
-        <motion.div
-          className={styles.card}
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7, delay: 0.2 }}
-        >
+        <div className={styles.card}>
           <p className={styles.cardLabel}>Pacote Completo</p>
           <h3 className={styles.cardTitle}>Design Personalizado &amp; Desenvolvimento</h3>
 
           <ul className={styles.list}>
             {items.map(item => (
-              <li key={item}>{item}</li>
+              <li key={item}>
+                <span className={styles.check}>✓</span>
+                {item}
+              </li>
             ))}
           </ul>
 
@@ -42,15 +39,15 @@ export default function Pricing() {
             <span className={styles.currency}>R$</span>
             <motion.span
               className={styles.amount}
-              initial={{ opacity: 0, scale: 0.8 }}
+              initial={{ opacity: 0, scale: 0.5 }}
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
-              transition={{ delay: 0.5, type: 'spring', stiffness: 200 }}
+              transition={{ type: 'spring', stiffness: 180, damping: 20, delay: 0.3 }}
             >
               1.000
             </motion.span>
           </div>
-          <p className={styles.note}>* Pagamento: 50% de entrada · 50% na entrega</p>
+          <p className={styles.note}>Pagamento: 50% de entrada · 50% na entrega</p>
 
           <a
             href="https://wa.me/5547996363434?text=Ol%C3%A1!%20Tenho%20interesse%20na%20proposta%20comercial."
@@ -60,7 +57,7 @@ export default function Pricing() {
           >
             Quero começar agora →
           </a>
-        </motion.div>
+        </div>
       </Reveal>
     </section>
   )

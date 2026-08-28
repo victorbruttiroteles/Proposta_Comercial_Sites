@@ -1,18 +1,18 @@
 import styles from './Ticker.module.css'
 
 const items = [
-  'Web Sites', 'SEO Local', 'Google Meu Negócio', 'Landing Pages',
-  'Lojas Virtuais', 'Sites Institucionais', 'Posicionamento Orgânico', 'Design Personalizado',
+  'Web Design', 'Marketing Digital', 'SEO', 'Google Meu Negócio',
+  'Landing Pages', 'Sites Institucionais', 'Identidade Visual', 'Performance',
 ]
 
 export default function Ticker() {
-  const doubled = [...items, ...items]
+  const repeated = [...items, ...items]
   return (
-    <div className={styles.wrap}>
-      <div className={styles.track}>
-        {doubled.map((item, i) => (
+    <div className={styles.ticker}>
+      <div className={styles.rail}>
+        {repeated.map((item, i) => (
           <span key={i} className={styles.item}>
-            {item} <b>·</b>
+            {item} <span className={styles.dot}>✦</span>
           </span>
         ))}
       </div>

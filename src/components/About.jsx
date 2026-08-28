@@ -6,7 +6,6 @@ import styles from './About.module.css'
 function Counter({ target, suffix = '' }) {
   const [val, setVal] = useState(0)
   const ref = useRef(null)
-
   useEffect(() => {
     const el = ref.current
     const observer = new IntersectionObserver(([entry]) => {
@@ -25,29 +24,12 @@ function Counter({ target, suffix = '' }) {
     observer.observe(el)
     return () => observer.disconnect()
   }, [target])
-
   return <span ref={ref}>{val}{suffix}</span>
 }
 
 export default function About() {
   return (
     <section className={styles.section} id="about">
-      <Reveal className={styles.imgWrap}>
-        <div className={styles.imgPlaceholder}>
-          <img src="/foto-victor.jpg" alt="Victor Roteles" />
-        </div>
-        <motion.div
-          className={styles.badge}
-          initial={{ opacity: 0, scale: 0.8 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.5, duration: 0.5 }}
-        >
-          <span className={styles.badgeNum}>5+</span>
-          Anos de Experiência
-        </motion.div>
-      </Reveal>
-
       <div className={styles.content}>
         <Reveal><p className={styles.label}>Quem sou eu</p></Reveal>
         <Reveal delay={0.1}>
@@ -71,7 +53,7 @@ export default function About() {
         </Reveal>
         <Reveal delay={0.4}>
           <blockquote className={styles.quote}>
-            "Posicionamento orgânico não salva tráfego pago."
+            "Posicionamento orgânico não substitui tráfego pago — os dois juntos multiplicam resultados."
           </blockquote>
         </Reveal>
         <Reveal delay={0.5}>
@@ -91,6 +73,22 @@ export default function About() {
           </div>
         </Reveal>
       </div>
+
+      <Reveal className={styles.imgWrap}>
+        <div className={styles.imgContainer}>
+          <img src="/foto-victor.jpg" alt="Victor Roteles" className={styles.photo} />
+        </div>
+        <motion.div
+          className={styles.badge}
+          initial={{ opacity: 0, scale: 0.8 }}
+          whileInView={{ opacity: 1, scale: 1 }}
+          viewport={{ once: true }}
+          transition={{ delay: 0.5, duration: 0.5 }}
+        >
+          <span className={styles.badgeNum}>5+</span>
+          Anos de<br />Experiência
+        </motion.div>
+      </Reveal>
     </section>
   )
 }
